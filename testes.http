@@ -1,0 +1,60 @@
+### Cadastrar nova Ação
+POST http://localhost:8080/acoes
+Content-Type: application/json
+
+{
+  "codigo": "PETR4",
+  "nomeEmpresa": "Petrobras",
+  "precoAtual": 35.50,
+  "dataAtualizacao": "2026-05-31"
+}
+### Atualizar preço da Ação (ID 1)
+PUT http://localhost:8080/acoes/1
+Content-Type: application/json
+
+{
+  "codigo": "PETR4",
+  "nomeEmpresa": "Petrobras (Atualizada)",
+  "precoAtual": 40.50,
+  "dataAtualizacao": "2026-06-01"
+}
+### Tentar salvar com erro (Preço Negativo)
+POST http://localhost:8080/acoes
+Content-Type: application/json
+
+{
+  "codigo": "VALE3",
+  "nomeEmpresa": "Vale",
+  "precoAtual": -15.00,
+  "dataAtualizacao": "2026-06-01"
+}
+### Pesquisar Ação por Código
+GET http://localhost:8080/acoes/buscar?codigo=PETR
+
+### Cadastrar Categoria 1
+POST http://localhost:8080/categorias
+Content-Type: application/json
+
+{
+  "nome": "Tecnologia"
+}
+
+### Cadastrar Categoria 2
+POST http://localhost:8080/categorias
+Content-Type: application/json
+
+{
+  "nome": "Bancos"
+}
+###
+POST http://localhost:8080/acoes
+Content-Type: application/json
+
+{
+"codigo": "",
+"nomeEmpresa": "Empresa Teste",
+"precoAtual": -50.0,
+"categoria": {
+"id": 1
+}
+}

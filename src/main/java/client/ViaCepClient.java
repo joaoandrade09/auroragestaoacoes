@@ -1,0 +1,13 @@
+package com.atividade.gestaoacoes.client;
+
+import com.atividade.gestaoacoes.dto.ViaCepResponseDTO;
+import org.springframework.cloud.openfeign.FeignClient;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+
+@FeignClient(name = "viaCepClient", url = "https://viacep.com.br/ws")
+public interface ViaCepClient {
+
+    @GetMapping("/{cep}/json/")
+    ViaCepResponseDTO buscarEnderecoPorCep(@PathVariable("cep") String cep);
+}
