@@ -1,0 +1,1490 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Carteira | Aurora Investimentos</title>
+    <style>
+      :root {
+        --ink: #102a43;
+        --muted: #627d98;
+        --line: #d9e2ec;
+        --green: #0f766e;
+        --dark: #115e59;
+        --bg: #f5f8fa;
+        --red: #b91c1c;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family:
+          Inter,
+          system-ui,
+          -apple-system,
+          "Segoe UI",
+          sans-serif;
+      }
+      .top {
+        background: linear-gradient(120deg, #0f766e, #134e4a);
+        color: #fff;
+        padding: 18px max(24px, calc((100vw - 1180px) / 2));
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .brand {
+        font-weight: 800;
+        font-size: 1.15rem;
+      }
+      .badge {
+        font-size: 0.8rem;
+        background: #ffffff20;
+        border: 1px solid #ffffff33;
+        border-radius: 99px;
+        padding: 7px 10px;
+      }
+      main {
+        max-width: 1180px;
+        margin: auto;
+        padding: 36px 24px 64px;
+      }
+      .hero {
+        display: flex;
+        justify-content: space-between;
+        align-items: end;
+        gap: 18px;
+        margin-bottom: 25px;
+      }
+      h1 {
+        margin: 0;
+        font-size: clamp(1.8rem, 4vw, 2.6rem);
+        letter-spacing: -0.05em;
+      }
+      .hero p {
+        margin: 8px 0 0;
+        color: var(--muted);
+      }
+      button,
+      input,
+      select {
+        font: inherit;
+      }
+      .btn {
+        border: 0;
+        border-radius: 9px;
+        padding: 10px 14px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .primary {
+        color: #fff;
+        background: var(--green);
+      }
+      .primary:hover {
+        background: var(--dark);
+      }
+      .secondary {
+        background: #fff;
+        color: var(--ink);
+        border: 1px solid var(--line);
+      }
+      .danger {
+        color: var(--red);
+        background: #fff1f2;
+        border: 1px solid #fecdd3;
+      }
+      .small {
+        font-size: 0.78rem;
+        padding: 7px 9px;
+      }
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 15px;
+        margin-bottom: 24px;
+      }
+      .stat,
+      .card {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 15px;
+        box-shadow: 0 2px 8px #102a4308;
+      }
+      .stat {
+        padding: 17px;
+      }
+      .label {
+        font-size: 0.82rem;
+        color: var(--muted);
+      }
+      .number {
+        margin-top: 6px;
+        font-weight: 800;
+        font-size: 1.5rem;
+        letter-spacing: -0.04em;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 0.9fr 1.35fr;
+        gap: 21px;
+        align-items: start;
+      }
+      .head {
+        padding: 18px 20px 15px;
+        border-bottom: 1px solid var(--line);
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        align-items: center;
+      }
+      .head h2 {
+        margin: 0;
+        font-size: 1.05rem;
+      }
+      .head span {
+        font-size: 0.8rem;
+        color: var(--muted);
+      }
+      form {
+        padding: 19px 20px;
+      }
+      .two {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      .field {
+        margin-bottom: 13px;
+      }
+      label {
+        display: block;
+        margin-bottom: 6px;
+        color: #334e68;
+        font-size: 0.8rem;
+        font-weight: 700;
+      }
+      input,
+      select {
+        width: 100%;
+        background: #fff;
+        border: 1px solid #bcccdc;
+        border-radius: 8px;
+        padding: 10px;
+        outline: none;
+      }
+      input:focus,
+      select:focus {
+        border-color: var(--green);
+        box-shadow: 0 0 0 3px #0f766e20;
+      }
+      .actions {
+        display: flex;
+        gap: 9px;
+        margin-top: 19px;
+      }
+      .actions .btn {
+        flex: 1;
+      }
+      .toolbar {
+        display: flex;
+        gap: 10px;
+        padding: 15px 20px;
+      }
+      .toolbar input {
+        flex: 1;
+      }
+      .table {
+        overflow: auto;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 730px;
+      }
+      th,
+      td {
+        padding: 13px 15px;
+        border-top: 1px solid var(--line);
+        text-align: left;
+        font-size: 0.86rem;
+      }
+      th {
+        color: var(--muted);
+        font-size: 0.71rem;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        background: #fafcff;
+      }
+      .ticker {
+        font-weight: 800;
+        color: var(--dark);
+      }
+      .row-actions {
+        white-space: nowrap;
+        display: flex;
+        gap: 5px;
+      }
+      .empty {
+        text-align: center;
+        padding: 42px;
+        color: var(--muted);
+      }
+      .empty b {
+        display: block;
+        color: var(--ink);
+        margin-bottom: 5px;
+      }
+      .toast {
+        position: fixed;
+        right: 22px;
+        bottom: 22px;
+        color: #fff;
+        background: var(--dark);
+        border-radius: 10px;
+        padding: 13px 16px;
+        box-shadow: 0 12px 25px #102a4330;
+        opacity: 0;
+        transform: translateY(10px);
+        pointer-events: none;
+        transition: 0.2s;
+      }
+      .toast.show {
+        opacity: 1;
+        transform: none;
+      }
+      .toast.error {
+        background: #b91c1c;
+      }
+      dialog {
+        border: 0;
+        border-radius: 15px;
+        width: min(400px, calc(100% - 30px));
+        box-shadow: 0 20px 60px #102a4355;
+      }
+      dialog::backdrop {
+        background: #102a4366;
+      }
+      .dialog-title {
+        margin: 0 0 17px;
+        font-size: 1.1rem;
+      }
+      .login-screen {
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+        background: linear-gradient(135deg, #0f766e, #102a43);
+      }
+      .login-card {
+        width: min(420px, 100%);
+        background: #fff;
+        border-radius: 18px;
+        padding: 30px;
+        box-shadow: 0 25px 70px #0004;
+      }
+      .login-card h1 {
+        font-size: 2rem;
+        margin: 0 0 8px;
+      }
+      .login-card p {
+        color: var(--muted);
+        margin: 0 0 20px;
+      }
+      .login-card form {
+        padding: 0;
+      }
+      .login-note {
+        margin-top: 15px;
+        font-size: 0.75rem;
+        color: var(--muted);
+        line-height: 1.45;
+      }
+      .user-area {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+      }
+      .logout {
+        color: #fff;
+        background: transparent;
+        border: 1px solid #ffffff55;
+      }
+      .logout:hover {
+        background: #ffffff18;
+      }
+      @media (max-width: 850px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+        .stats {
+          grid-template-columns: 1fr;
+        }
+        .hero {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+      }
+      @media (max-width: 480px) {
+        main {
+          padding: 26px 15px 48px;
+        }
+        .two {
+          grid-template-columns: 1fr;
+        }
+        .top {
+          padding: 16px;
+        }
+        .badge {
+          display: none;
+        }
+      }
+    </style>
+    <style>
+      /* Acesso: painel editorial, responsivo e independente do restante do dashboard. */
+      .login-screen {
+        min-height: 100vh;
+        position: relative;
+        overflow: hidden;
+        display: grid;
+        place-items: center;
+        padding: 28px;
+        background: #081a2b;
+        color: #ecf7ff;
+      }
+      .login-screen:before,
+      .login-screen:after {
+        content: "";
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(2px);
+        opacity: 0.7;
+      }
+      .login-screen:before {
+        width: 48rem;
+        height: 48rem;
+        background: radial-gradient(circle, #0ea5a080, transparent 66%);
+        top: -27rem;
+        left: -20rem;
+      }
+      .login-screen:after {
+        width: 40rem;
+        height: 40rem;
+        background: radial-gradient(circle, #2563eb70, transparent 68%);
+        right: -18rem;
+        bottom: -26rem;
+      }
+      .login-shell {
+        z-index: 1;
+        width: min(1060px, 100%);
+        min-height: 600px;
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        border: 1px solid #ffffff1d;
+        border-radius: 28px;
+        overflow: hidden;
+        background: #ffffff0b;
+        box-shadow: 0 32px 100px #0008;
+        backdrop-filter: blur(18px);
+      }
+      .login-story {
+        padding: clamp(34px, 6vw, 74px);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        background: linear-gradient(145deg, #0b3451aa, #0e7490a0);
+      }
+      .login-logo {
+        font-weight: 850;
+        letter-spacing: -0.04em;
+        font-size: 1.2rem;
+      }
+      .login-kicker {
+        font-size: 0.75rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+        color: #7dd3fc;
+        margin-bottom: 18px;
+      }
+      .login-story h1 {
+        font-size: clamp(2.4rem, 5vw, 4.35rem);
+        line-height: 0.98;
+        max-width: 610px;
+        letter-spacing: -0.075em;
+      }
+      .login-story p {
+        color: #d4e9f6;
+        max-width: 470px;
+        line-height: 1.65;
+      }
+      .market-pulse {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        margin-top: 34px;
+        color: #dbeafe;
+        font-size: 0.9rem;
+      }
+      .pulse-dot {
+        width: 9px;
+        height: 9px;
+        background: #34d399;
+        border-radius: 50%;
+        box-shadow: 0 0 0 7px #34d39922;
+      }
+      .login-insight {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+        margin-top: 42px;
+      }
+      .login-insight div {
+        padding: 14px;
+        border: 1px solid #ffffff22;
+        background: #ffffff0d;
+        border-radius: 12px;
+      }
+      .login-insight b {
+        display: block;
+        font-size: 1.1rem;
+      }
+      .login-insight span {
+        font-size: 0.72rem;
+        color: #c6e7f7;
+      }
+      .login-panel {
+        display: flex;
+        align-items: center;
+        padding: clamp(28px, 5vw, 64px);
+        background: #f8fbff;
+        color: #102a43;
+      }
+      .login-card {
+        width: 100%;
+        max-width: 360px;
+        margin: auto;
+      }
+      .login-card h2 {
+        font-size: 1.75rem;
+        letter-spacing: -0.05em;
+        margin: 0 0 8px;
+      }
+      .login-card > p {
+        font-size: 0.91rem;
+        line-height: 1.55;
+        color: #627d98;
+        margin: 0 0 28px;
+      }
+      .login-card form {
+        padding: 0;
+      }
+      .login-card .field {
+        margin-bottom: 17px;
+      }
+      .login-card input {
+        padding: 13px;
+        border-radius: 10px;
+      }
+      .login-submit {
+        width: 100%;
+        margin-top: 8px;
+        padding: 13px !important;
+        background: linear-gradient(120deg, #0f766e, #0e7490) !important;
+        box-shadow: 0 10px 20px #0f766e30;
+      }
+      .login-privacy {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        margin-top: 19px;
+        color: #627d98;
+        font-size: 0.76rem;
+        line-height: 1.4;
+      }
+      .login-error {
+        min-height: 20px;
+        color: #b91c1c;
+        font-size: 0.81rem;
+        margin: 8px 0 -4px;
+      }
+      .login-card .brand {
+        color: #0f766e;
+        margin-bottom: 52px;
+      }
+      @media (max-width: 760px) {
+        .login-shell {
+          grid-template-columns: 1fr;
+          max-width: 500px;
+        }
+        .login-story {
+          min-height: 270px;
+          padding: 32px;
+        }
+        .login-story h1 {
+          font-size: 2.3rem;
+        }
+        .login-insight {
+          display: none;
+        }
+        .login-panel {
+          padding: 36px 28px;
+        }
+        .login-card .brand {
+          margin-bottom: 32px;
+        }
+      }
+      @media (max-width: 420px) {
+        .login-screen {
+          padding: 0;
+        }
+        .login-shell {
+          border-radius: 0;
+          min-height: 100vh;
+        }
+        .login-story {
+          min-height: 245px;
+        }
+        .login-panel {
+          padding: 28px 22px;
+        }
+      }
+    </style>
+    <style>
+      #loginScreen {
+        display: none !important;
+      }
+      #app {
+        padding-left: 238px;
+      }
+      .side-nav {
+        position: fixed;
+        z-index: 20;
+        inset: 0 auto 0 0;
+        width: 238px;
+        padding: 24px 14px;
+        background: linear-gradient(180deg, #092235, #0b3d4b);
+        color: #eafcff;
+        display: flex;
+        flex-direction: column;
+      }
+      .side-brand {
+        padding: 8px 10px 28px;
+        font-weight: 850;
+        font-size: 1.1rem;
+      }
+      .side-action {
+        border: 1px solid #71ddd4;
+        background: #ffffff10;
+        color: #fff;
+        padding: 12px;
+        border-radius: 10px;
+        text-align: left;
+        font: inherit;
+        font-weight: 750;
+        cursor: pointer;
+      }
+      .side-action:hover {
+        background: #ffffff20;
+      }
+      .side-label {
+        margin: 27px 10px 9px;
+        color: #a8c8d0;
+        text-transform: uppercase;
+        font-size: 0.68rem;
+        font-weight: 800;
+        letter-spacing: 0.12em;
+      }
+      .side-item {
+        padding: 11px 10px;
+        border-radius: 8px;
+        background: #ffffff15;
+        color: #fff;
+        font-size: 0.9rem;
+      }
+      .side-spacer {
+        flex: 1;
+      }
+      .side-note {
+        padding: 10px;
+        color: #bfe8eb;
+        font-size: 0.78rem;
+      }
+      @media (max-width: 850px) {
+        #app {
+          padding-left: 0;
+        }
+        .side-nav {
+          position: static;
+          width: auto;
+          min-height: auto;
+          padding: 14px;
+          display: block;
+        }
+        .side-brand {
+          padding: 5px 8px 12px;
+        }
+        .side-label,
+        .side-item,
+        .side-note {
+          display: none;
+        }
+        .side-action {
+          width: 100%;
+        }
+        #openUsers {
+          display: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <style>
+      body {
+        background:
+          radial-gradient(circle at 88% -8%, #73e5d340, transparent 30%),
+          linear-gradient(135deg, #edf7f8, #f8fbff 55%, #eaf2fb) !important;
+      }
+      .top {
+        margin: 16px max(16px, calc((100vw - 1220px) / 2)) 0;
+        padding: 16px 22px !important;
+        border: 1px solid #ffffff3d;
+        border-radius: 18px;
+        background: linear-gradient(115deg, #0b5360, #0d7b72) !important;
+        box-shadow: 0 14px 34px #083d4c25;
+      }
+      .top .brand {
+        font-size: 1.25rem;
+        letter-spacing: -0.04em;
+      }
+      main {
+        max-width: 1220px !important;
+        padding: 40px 28px 70px !important;
+      }
+      .hero {
+        padding: 12px 2px 18px;
+      }
+      .hero h1 {
+        font-size: clamp(2.1rem, 4vw, 3.25rem) !important;
+      }
+      .hero p {
+        font-size: 1rem;
+        max-width: 540px;
+        line-height: 1.6;
+      }
+      .btn {
+        border-radius: 11px !important;
+        transition: 0.18s;
+      }
+      .primary {
+        background: linear-gradient(120deg, #0d8278, #11a992) !important;
+        box-shadow: 0 8px 16px #0f8a8230;
+      }
+      .secondary {
+        background: #ffffffc9 !important;
+        border-color: #d8e8eb !important;
+      }
+      .stats {
+        gap: 18px !important;
+      }
+      .stat {
+        position: relative;
+        overflow: hidden;
+        padding: 21px !important;
+        border: 1px solid #fff !important;
+        border-radius: 18px !important;
+        background: #ffffffd8 !important;
+        box-shadow: 0 14px 32px #0b415012;
+      }
+      .stat:after {
+        content: "";
+        position: absolute;
+        width: 70px;
+        height: 70px;
+        right: -23px;
+        top: -28px;
+        border-radius: 50%;
+        background: #26c9b51c;
+      }
+      .label {
+        font-weight: 750;
+        letter-spacing: 0.02em;
+      }
+      .number {
+        font-size: 1.75rem !important;
+        color: #0b5360;
+      }
+      .card {
+        border: 1px solid #fff !important;
+        border-radius: 20px !important;
+        background: #ffffffdc !important;
+        box-shadow: 0 16px 42px #0b415018 !important;
+        overflow: hidden;
+      }
+      .head {
+        padding: 21px 22px 17px !important;
+        background: linear-gradient(135deg, #fcffff, #effafa);
+      }
+      .head h2 {
+        font-size: 1.12rem !important;
+      }
+      .toolbar {
+        padding: 17px 20px !important;
+        background: #f9fcfc;
+      }
+      .toolbar input,
+      input,
+      select {
+        border-color: #c7dbe2 !important;
+        border-radius: 10px !important;
+      }
+      .toolbar input:focus,
+      input:focus,
+      select:focus {
+        border-color: #0f8a82 !important;
+        box-shadow: 0 0 0 4px #0f8a8218 !important;
+      }
+      th {
+        background: #f2f8f8 !important;
+      }
+      th,
+      td {
+        padding: 15px !important;
+      }
+      .ticker {
+        color: #08736c !important;
+      }
+      .empty {
+        padding: 54px !important;
+      }
+      .toast {
+        border-radius: 13px !important;
+      }
+      @media (max-width: 850px) {
+        .top {
+          margin: 10px 10px 0;
+        }
+        main {
+          padding: 27px 16px 52px !important;
+        }
+        .stats {
+          grid-template-columns: 1fr 1fr !important;
+        }
+      }
+    </style>
+    <section class="login-screen" id="loginScreen">
+      <div class="login-shell">
+        <aside class="login-story">
+          <div>
+            <div class="login-logo">
+              ↗ Aurora
+              <span style="font-weight: 500; color: #bae6fd"
+                >Investimentos</span
+              >
+            </div>
+            <div style="margin-top: clamp(45px, 10vh, 115px)">
+              <div class="login-kicker">Gestão de patrimônio</div>
+              <h1>Decisões claras. Carteira sob controle.</h1>
+              <p>
+                Organize posições, acompanhe o preço médio e mantenha cada
+                investimento no seu radar.
+              </p>
+              <div class="market-pulse">
+                <i class="pulse-dot"></i> Mercado acompanhado em tempo real
+              </div>
+            </div>
+          </div>
+          <div class="login-insight">
+            <div><b>360°</b><span>Visão da carteira</span></div>
+            <div><b>1 lugar</b><span>Dados organizados</span></div>
+            <div><b>100%</b><span>Acesso protegido</span></div>
+          </div>
+        </aside>
+        <main class="login-panel">
+          <article class="login-card">
+            <div class="brand">↗ Aurora</div>
+            <h2>Boas-vindas</h2>
+            <p>
+              Use suas credenciais para entrar no seu painel de investimentos.
+            </p>
+            <form id="loginForm">
+              <div class="field">
+                <label for="loginEmail">Usuário</label
+                ><input
+                  id="loginEmail"
+                  autocomplete="username"
+                  required
+                  maxlength="100"
+                  placeholder="seu.usuario"
+                />
+              </div>
+              <div class="field">
+                <label for="loginPassword">Senha</label
+                ><input
+                  id="loginPassword"
+                  type="password"
+                  autocomplete="current-password"
+                  required
+                  placeholder="Sua senha"
+                />
+              </div>
+              <div class="login-error" id="loginError" role="alert"></div>
+              <button
+                class="btn primary login-submit"
+                id="loginSubmit"
+                type="submit"
+              >
+                Entrar no painel <span aria-hidden="true">→</span>
+              </button>
+            </form>
+            <div class="login-privacy">
+              ◈ Sua sessão é protegida por token e expira automaticamente.
+            </div>
+          </article>
+        </main>
+      </div>
+    </section>
+    <div id="app" hidden>
+      <header class="top">
+        <div class="brand">↗ Gestão de Ações</div>
+        <div class="user-area">
+          <div class="badge" id="status">● Conectando à API</div>
+          <button class="btn small secondary" id="openUsers" type="button">
+            Usuários</button
+          ><button class="btn small logout" id="logout" type="button">
+            Sair
+          </button>
+        </div>
+      </header>
+      <main>
+        <section class="hero">
+          <div>
+            <h1>Carteira organizada.</h1>
+            <p>Registre suas ações, empresas e categorias em um único lugar.</p>
+          </div>
+          <button class="btn secondary" id="openCategory" type="button">
+            + Nova categoria
+          </button>
+        </section>
+        <section
+          style="
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 12px;
+            margin: -4px 0 25px;
+          "
+        >
+          <button
+            class="btn secondary"
+            id="quickBuy"
+            type="button"
+            style="text-align: left; padding: 15px"
+          >
+            ↗ <b>Nova compra</b><br /><span
+              style="font-size: 0.78rem; color: #627d98"
+              >Adicione uma ação à carteira</span
+            ></button
+          ><button
+            class="btn secondary"
+            id="quickSale"
+            type="button"
+            style="text-align: left; padding: 15px"
+          >
+            ↘ <b>Registrar venda</b><br /><span
+              style="font-size: 0.78rem; color: #627d98"
+              >Escolha uma ação para operar</span
+            ></button
+          ><button
+            class="btn secondary"
+            id="quickRefresh"
+            type="button"
+            style="text-align: left; padding: 15px"
+          >
+            ↻ <b>Atualizar dados</b><br /><span
+              style="font-size: 0.78rem; color: #627d98"
+              >Recarregue sua carteira</span
+            >
+          </button>
+        </section>
+        <section class="stats">
+          <div class="stat">
+            <div class="label">Ações cadastradas</div>
+            <div class="number" id="totalAcoes">0</div>
+          </div>
+          <div class="stat">
+            <div class="label">Total investido</div>
+            <div class="number" id="totalInvestido">R$ 0,00</div>
+          </div>
+          <div class="stat">
+            <div class="label">Total em vendas</div>
+            <div class="number" id="totalVendas">R$ 0,00</div>
+          </div>
+          <div class="stat">
+            <div class="label">Categorias</div>
+            <div class="number" id="totalCategorias">0</div>
+          </div>
+        </section>
+        <section class="grid">
+          <article class="card">
+            <div class="head">
+              <div>
+                <h2 id="formTitle">Cadastrar ação</h2>
+                <span>Preencha os campos obrigatórios.</span>
+              </div>
+            </div>
+            <form id="acaoForm">
+              <input id="id" type="hidden" />
+              <div class="two">
+                <div class="field">
+                  <label for="ticker">Ticker *</label
+                  ><input
+                    id="ticker"
+                    required
+                    maxlength="20"
+                    placeholder="Ex.: PETR4"
+                  />
+                </div>
+                <div class="field">
+                  <label for="categoria">Categoria *</label
+                  ><select id="categoria" required>
+                    <option value="">Selecione</option>
+                  </select>
+                </div>
+              </div>
+              <div class="two">
+                <div class="field">
+                  <label for="quantidade">Quantidade</label
+                  ><input
+                    id="quantidade"
+                    type="number"
+                    min="1"
+                    step="1"
+                    required
+                    placeholder="Ex.: 10"
+                  />
+                </div>
+                <div class="field">
+                  <label for="precoMedio">Preço de compra (R$)</label
+                  ><input
+                    id="precoMedio"
+                    type="number"
+                    min="0.01"
+                    step="0.01"
+                    required
+                    placeholder="Ex.: 35,90"
+                  />
+                </div>
+              </div>
+              <div class="field">
+                <label for="cnpj">CNPJ</label
+                ><input
+                  id="cnpj"
+                  maxlength="18"
+                  placeholder="00.000.000/0001-00"
+                />
+              </div>
+              <div class="field">
+                <label for="nomeEmpresa">Empresa</label
+                ><input
+                  id="nomeEmpresa"
+                  maxlength="255"
+                  placeholder="Consulta automática pelo CNPJ"
+                />
+              </div>
+              <div class="two">
+                <div class="field">
+                  <label for="cepSede">CEP da sede</label
+                  ><input id="cepSede" maxlength="9" placeholder="00000-000" />
+                </div>
+                <div class="field">
+                  <label for="enderecoConfirmado">Endereço</label
+                  ><input
+                    id="enderecoConfirmado"
+                    maxlength="500"
+                    placeholder="Consulta automática pelo CEP"
+                  />
+                </div>
+              </div>
+              <div class="actions">
+                <button class="btn primary" id="save" type="submit">
+                  Salvar ação</button
+                ><button class="btn secondary" id="cancel" type="button" hidden>
+                  Cancelar
+                </button>
+              </div>
+            </form>
+          </article>
+          <article class="card">
+            <div class="head">
+              <div>
+                <h2>Ações cadastradas</h2>
+                <span id="count">0 registros</span>
+              </div>
+            </div>
+            <div class="toolbar">
+              <input
+                id="search"
+                placeholder="Buscar ticker, empresa ou categoria"
+              /><button class="btn secondary small" id="refresh" type="button">
+                Atualizar
+              </button>
+            </div>
+            <div class="table">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Ticker</th>
+                    <th>Empresa</th>
+                    <th>Categoria</th>
+                    <th>Qtd.</th>
+                    <th>Preço médio</th>
+                    <th>Total</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody id="body"></tbody>
+              </table>
+            </div>
+            <div class="empty" id="empty">
+              <b>Nenhuma ação cadastrada</b>Use o formulário para criar o
+              primeiro registro.
+            </div>
+          </article>
+        </section>
+      </main>
+    </div>
+    <dialog id="dialog">
+      <form id="categoryForm">
+        <h2 class="dialog-title">Nova categoria</h2>
+        <div class="field">
+          <label for="categoryName">Nome da categoria</label
+          ><input
+            id="categoryName"
+            required
+            maxlength="100"
+            placeholder="Ex.: Dividendos"
+          />
+        </div>
+        <div class="actions">
+          <button class="btn primary" type="submit">Salvar</button
+          ><button class="btn secondary" id="closeCategory" type="button">
+            Cancelar
+          </button>
+        </div>
+        <div class="field" style="padding:0 20px 20px"><label>Categorias cadastradas</label><div id="categoryList" class="muted">Carregando categorias…</div></div>
+      </form>
+    </dialog>
+    <dialog id="salesHistoryDialog"><div class="head"><div><h2>Histórico de vendas</h2><span>Operações registradas na carteira</span></div><button class="btn secondary small" id="closeSalesHistory" type="button">Fechar</button></div><div class="table"><table><thead><tr><th>Data</th><th>Ticker</th><th>Quantidade</th><th>Preço unitário</th><th>Valor total</th></tr></thead><tbody id="salesHistoryBody"></tbody></table></div><div class="empty" id="salesHistoryEmpty">Nenhuma venda registrada.</div></dialog>
+    <dialog id="operationDialog">
+      <form id="operationForm">
+        <h2 class="dialog-title" id="operationTitle">Registrar operação</h2>
+        <input id="operationId" type="hidden" />
+        <div class="field">
+          <label for="operationType">Tipo</label
+          ><select id="operationType" required>
+            <option value="COMPRA">Compra</option>
+            <option value="VENDA">Venda</option>
+          </select>
+        </div>
+        <div class="two">
+          <div class="field">
+            <label for="operationQuantity">Quantidade</label
+            ><input
+              id="operationQuantity"
+              type="number"
+              min="1"
+              step="1"
+              required
+            />
+          </div>
+          <div class="field">
+            <label for="operationPrice">Preço da operação (R$)</label
+            ><input
+              id="operationPrice"
+              type="number"
+              min="0.01"
+              step="0.01"
+              required
+            />
+          </div>
+        </div>
+        <div class="actions">
+          <button class="btn primary" type="submit">Confirmar</button
+          ><button class="btn secondary" id="closeOperation" type="button">
+            Cancelar
+          </button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="usersDialog">
+      <form id="userForm">
+        <h2 class="dialog-title">Cadastrar usuário</h2>
+        <div class="field">
+          <label for="newUsername">Usuário</label
+          ><input
+            id="newUsername"
+            required
+            maxlength="100"
+            autocomplete="username"
+            placeholder="Ex.: maria.silva"
+          />
+        </div>
+        <div class="field">
+          <label for="newPassword">Senha</label
+          ><input
+            id="newPassword"
+            type="password"
+            required
+            minlength="8"
+            autocomplete="new-password"
+            placeholder="Mínimo de 8 caracteres"
+          />
+        </div>
+        <div class="field">
+          <label for="newRole">Perfil</label
+          ><select id="newRole" required>
+            <option value="USER">Usuário — somente leitura</option>
+            <option value="ADMIN">Administrador — pode fazer cadastros</option>
+          </select>
+        </div>
+        <div class="actions">
+          <button class="btn primary" type="submit">Criar usuário</button
+          ><button class="btn secondary" id="closeUsers" type="button">
+            Fechar
+          </button>
+        </div>
+        <div id="usersList" class="login-note"></div>
+      </form>
+    </dialog>
+    <div class="toast" id="toast"></div>
+    <script>
+      const $ = (id) => document.getElementById(id),
+        api = {
+          acoes: "/acoes",
+          categorias: "/categorias",
+          vendas: "/vendas/total",
+          usuarios: "/api/usuarios",
+          cnpj: "/cnpj/",
+          cep: "/cep/",
+        };
+      let acoes = [],
+        categorias = [],
+        totalVendas = 0;
+      const money = new Intl.NumberFormat("pt-BR", {
+        style: "currency",
+        currency: "BRL",
+      });
+      const token = () => sessionStorage.getItem("gestaoAcoesToken");
+      const isAdmin = () =>
+        sessionStorage.getItem("gestaoAcoesRole") === "ADMIN";
+      const side = document.createElement("aside");
+      side.className = "side-nav";
+      side.innerHTML = `<div class="side-brand">↗ Aurora <span style="font-weight:500;color:#a8dce1">Carteira</span></div><button class="side-action" id="sideBuy">＋ Nova compra</button><button class="side-action" id="sideSale" style="margin-top:9px">↘ Registrar venda</button><button class="side-action" id="sideHistory" style="margin-top:9px">◷ Histórico de vendas</button><button class="side-action" id="sideRefresh" style="margin-top:9px">↻ Atualizar carteira</button>${isAdmin() ? '<button class="side-action" id="sideUsers" style="margin-top:9px">♙ Usuários</button>' : ""}<div class="side-label">Navegação</div><div class="side-item">◉ Minha carteira</div><div class="side-spacer"></div><div class="side-note">${isAdmin() ? "Acesso de administrador" : "Acesso de usuário"}</div>`;
+      $("app").prepend(side);
+      if (isAdmin())
+        $("sideUsers").onclick = () => window.location.assign("/usuarios.html");
+      function showApp() {
+        if (!token()) {
+          window.location.replace("/");
+          return;
+        }
+        $("loginScreen").hidden = true;
+        $("app").hidden = false;
+        document.body.classList.toggle("read-only", !isAdmin());
+        $("openCategory").hidden = !isAdmin();
+        $("openUsers").hidden = !isAdmin();
+        $("acaoForm").closest(".card").hidden = false;
+      }
+      function say(message, error = false) {
+        const e = $("toast");
+        e.textContent = message;
+        e.className = "toast show" + (error ? " error" : "");
+        clearTimeout(window.timer);
+        window.timer = setTimeout(() => (e.className = "toast"), 3600);
+      }
+      async function req(url, options = {}) {
+        const headers = {
+          "Content-Type": "application/json",
+          ...(options.headers || {}),
+        };
+        if (token()) headers.Authorization = `Bearer ${token()}`;
+        const r = await fetch(url, { ...options, headers });
+        if (r.status === 401) {
+          sessionStorage.clear();
+          showApp();
+        }
+        if (!r.ok) throw Error(r.status);
+        return r.status === 204 ? null : r.json();
+      }
+      function stats() {
+        $("totalAcoes").textContent = acoes.length;
+        $("totalCategorias").textContent = categorias.length;
+        $("totalInvestido").textContent = money.format(
+          acoes.reduce((s, a) => s + Number(a.valorTotal || 0), 0),
+        );
+        $("totalVendas").textContent = money.format(totalVendas);
+        $("count").textContent =
+          `${acoes.length} ${acoes.length === 1 ? "registro" : "registros"}`;
+      }
+      function categories() {
+        const old = $("categoria").value;
+        $("categoria").innerHTML = '<option value="">Selecione</option>';
+        categorias.forEach((c) => {
+          const o = document.createElement("option");
+          o.value = c.nome;
+          o.textContent = c.nome;
+          $("categoria").append(o);
+        });
+        $("categoria").value = old;
+        $("categoryList").innerHTML = categorias.length
+          ? categorias.map((c) => `<div style="display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-top:1px solid #d9e2ec"><span>${value(c.nome)}</span><button class="btn danger small" data-delete-category="${c.id}" type="button">Excluir</button></div>`).join("")
+          : "Nenhuma categoria cadastrada.";
+      }
+      const value = (v) => (v == null || v === "" ? "—" : String(v));
+      function render() {
+        const q = $("search").value.toLowerCase();
+        const list = acoes.filter((a) =>
+          [a.ticker, a.nomeEmpresa, a.categoria].some((v) =>
+            String(v || "")
+              .toLowerCase()
+              .includes(q),
+          ),
+        );
+        const controls = (a) =>
+          isAdmin()
+            ? `<td class="row-actions"><button class="btn primary small" data-operate="${a.id}">Operar</button><button class="btn secondary small" data-edit="${a.id}">Editar</button><button class="btn danger small" data-delete="${a.id}">Excluir</button></td>`
+            : `<td class="row-actions"><button class="btn primary small" data-operate="${a.id}">Operar</button></td>`;
+        $("body").innerHTML = list
+          .map(
+            (a) =>
+              `<tr><td class="ticker">${value(a.ticker)}</td><td>${value(a.nomeEmpresa)}</td><td>${value(a.categoria)}</td><td>${value(a.quantidade)}</td><td>${money.format(Number(a.precoMedio || 0))}</td><td>${money.format(Number(a.valorTotal || 0))}</td>${controls(a)}</tr>`,
+          )
+          .join("");
+        $("empty").hidden = list.length > 0;
+      }
+      async function load() {
+        try {
+          const dados = await Promise.all([
+            req(api.acoes),
+            req(api.categorias),
+            req(api.vendas),
+          ]);
+          acoes = dados[0];
+          categorias = dados[1];
+          totalVendas = Number(dados[2].total || 0);
+          categories();
+          stats();
+          render();
+          $("status").textContent = "● API conectada";
+        } catch (e) {
+          $("status").textContent = "● API indisponível";
+          say("Não foi possível carregar os dados.", true);
+        }
+      }
+      function reset() {
+        $("acaoForm").reset();
+        $("id").value = "";
+        $("formTitle").textContent = "Cadastrar ação";
+        $("save").textContent = "Salvar ação";
+        $("cancel").hidden = true;
+      }
+      function edit(id) {
+        const a = acoes.find((x) => x.id === Number(id));
+        if (!a) return;
+        $("id").value = a.id;
+        [
+          "ticker",
+          "categoria",
+          "quantidade",
+          "precoMedio",
+          "cnpj",
+          "nomeEmpresa",
+          "cepSede",
+          "enderecoConfirmado",
+        ].forEach((k) => ($(k).value = a[k] ?? ""));
+        $("formTitle").textContent = `Editando ${a.ticker}`;
+        $("save").textContent = "Atualizar ação";
+        $("cancel").hidden = false;
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+      function openOperation(id) {
+        const a = acoes.find((x) => x.id === Number(id));
+        if (!a) return;
+        $("operationId").value = id;
+        $("operationTitle").textContent = `Operação: ${a.ticker}`;
+        $("operationQuantity").value = "";
+        $("operationPrice").value = a.precoMedio || "";
+        $("operationDialog").showModal();
+      }
+      $("acaoForm").onsubmit = async (e) => {
+        e.preventDefault();
+        const id = $("id").value,
+          data = {
+            ticker: $("ticker").value.trim().toUpperCase(),
+            categoria: $("categoria").value,
+            quantidade: Number($("quantidade").value),
+            precoMedio: Number($("precoMedio").value),
+            cnpj: $("cnpj").value.replace(/\D/g, ""),
+            nomeEmpresa: $("nomeEmpresa").value.trim(),
+            cepSede: $("cepSede").value.replace(/\D/g, ""),
+            enderecoConfirmado: $("enderecoConfirmado").value.trim(),
+          };
+        try {
+          await req(id ? `${api.acoes}/${id}` : api.acoes, {
+            method: id ? "PUT" : "POST",
+            body: JSON.stringify(data),
+          });
+          say(
+            id
+              ? "Ação atualizada."
+              : "Compra cadastrada e somada à posição quando o ticker já existia.",
+          );
+          reset();
+          load();
+        } catch (e) {
+          say("Não foi possível salvar a ação.", true);
+        }
+      };
+      $("body").onclick = async (e) => {
+        const id =
+          e.target.dataset.operate ||
+          e.target.dataset.edit ||
+          e.target.dataset.delete;
+        if (!id) return;
+        if (e.target.dataset.operate) return openOperation(id);
+        if (e.target.dataset.edit) return edit(id);
+        if (confirm("Excluir esta ação?"))
+          try {
+            await req(`${api.acoes}/${id}`, { method: "DELETE" });
+            say("Ação excluída.");
+            load();
+          } catch (x) {
+            say("Não foi possível excluir.", true);
+          }
+      };
+      $("openCategory").onclick = () => $("dialog").showModal();
+      $("closeCategory").onclick = () => $("dialog").close();
+      $("categoryForm").onsubmit = async (e) => {
+        e.preventDefault();
+        try {
+          const nome = $("categoryName").value.trim();
+          await req(api.categorias, {
+            method: "POST",
+            body: JSON.stringify({ nome }),
+          });
+          $("dialog").close();
+          $("categoryForm").reset();
+          await load();
+          $("categoria").value = nome;
+          say("Categoria criada.");
+        } catch (x) {
+          say("Não foi possível criar a categoria.", true);
+        }
+      };
+      $("categoryList").onclick = async (e) => {
+        const id = e.target.dataset.deleteCategory;
+        if (!id || !confirm("Excluir esta categoria?")) return;
+        try {
+          await req(`${api.categorias}/${id}`, { method: "DELETE" });
+          await load();
+          say("Categoria excluída.");
+        } catch (x) {
+          say("A categoria não pode ser excluída porque está em uso.", true);
+        }
+      };
+      async function loadUsers() {
+        const users = await req(api.usuarios);
+        $("usersList").innerHTML =
+          users
+            .map(
+              (u) =>
+                `<div style="padding:8px 0;border-top:1px solid #d9e2ec"><b>${u.username}</b> · ${u.papel} · ${u.ativo ? "Ativo" : "Inativo"}</div>`,
+            )
+            .join("") || "Nenhum usuário cadastrado.";
+      }
+      $("openUsers").onclick = () => window.location.assign("/usuarios.html");
+      $("quickBuy").onclick = () => {
+        $("acaoForm").scrollIntoView({ behavior: "smooth", block: "center" });
+        $("ticker").focus();
+      };
+      $("quickSale").onclick = () => {
+        document
+          .querySelector(".table")
+          .scrollIntoView({ behavior: "smooth", block: "center" });
+        say("Escolha uma ação e clique em Operar para registrar a venda.");
+      };
+      $("quickRefresh").onclick = async () => {
+        await load();
+        say("Carteira atualizada.");
+      };
+      $("quickBuy").closest("section").hidden = true;
+      $("sideBuy").onclick = $("quickBuy").onclick;
+      $("sideSale").onclick = $("quickSale").onclick;
+      $("sideRefresh").onclick = $("quickRefresh").onclick;
+      $("operationForm").onsubmit = async (e) => {
+        e.preventDefault();
+        const id = $("operationId").value,
+          data = {
+            tipo: $("operationType").value,
+            quantidade: Number($("operationQuantity").value),
+            preco: Number($("operationPrice").value),
+          };
+        try {
+          await req(`${api.acoes}/${id}/operacoes`, {
+            method: "POST",
+            body: JSON.stringify(data),
+          });
+          $("operationDialog").close();
+          $("operationForm").reset();
+          say(
+            `${data.tipo === "COMPRA" ? "Compra" : "Venda"} registrada. Preço médio atualizado.`,
+          );
+          load();
+        } catch (e) {
+          say("Não foi possível registrar a operação.", true);
+        }
+      };
+      $("closeOperation").onclick = () => $("operationDialog").close();
+      $("search").oninput = render;
+      $("refresh").onclick = load;
+      $("cancel").onclick = reset;
+      $("cnpj").onblur = async () => {
+        const n = $("cnpj").value.replace(/\D/g, "");
+        if (n.length !== 14) return;
+        try {
+          const d = await req(api.cnpj + n);
+          $("nomeEmpresa").value = d.razao_social || d.nome_fantasia || "";
+          say("Empresa preenchida pelo CNPJ.");
+        } catch (e) {
+          say("CNPJ não encontrado.", true);
+        }
+      };
+      $("cepSede").onblur = async () => {
+        const n = $("cepSede").value.replace(/\D/g, "");
+        if (n.length !== 8) return;
+        try {
+          const d = await req(api.cep + n);
+          $("enderecoConfirmado").value = [
+            d.logradouro,
+            d.bairro,
+            d.localidade,
+            d.uf,
+          ]
+            .filter(Boolean)
+            .join(", ");
+        } catch (e) {
+          say("CEP não encontrado.", true);
+        }
+      };
+      $("logout").onclick = () => {
+        sessionStorage.clear();
+        window.location.assign("/");
+      };
+      showApp();
+      if (token()) load();
+    </script>
+  </body>
+</html>

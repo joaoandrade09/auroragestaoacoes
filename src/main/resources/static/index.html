@@ -1,56 +1,285 @@
 <!doctype html>
 <html lang="pt-BR">
-<head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Gestão de Ações</title>
-  <style>
-    :root{--ink:#102a43;--muted:#627d98;--line:#d9e2ec;--green:#0f766e;--dark:#115e59;--bg:#f5f8fa;--red:#b91c1c}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}.top{background:linear-gradient(120deg,#0f766e,#134e4a);color:#fff;padding:18px max(24px,calc((100vw - 1180px)/2));display:flex;justify-content:space-between;align-items:center}.brand{font-weight:800;font-size:1.15rem}.badge{font-size:.8rem;background:#ffffff20;border:1px solid #ffffff33;border-radius:99px;padding:7px 10px}main{max-width:1180px;margin:auto;padding:36px 24px 64px}.hero{display:flex;justify-content:space-between;align-items:end;gap:18px;margin-bottom:25px}h1{margin:0;font-size:clamp(1.8rem,4vw,2.6rem);letter-spacing:-.05em}.hero p{margin:8px 0 0;color:var(--muted)}button,input,select{font:inherit}.btn{border:0;border-radius:9px;padding:10px 14px;font-weight:700;cursor:pointer}.primary{color:#fff;background:var(--green)}.primary:hover{background:var(--dark)}.secondary{background:#fff;color:var(--ink);border:1px solid var(--line)}.danger{color:var(--red);background:#fff1f2;border:1px solid #fecdd3}.small{font-size:.78rem;padding:7px 9px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-bottom:24px}.stat,.card{background:#fff;border:1px solid var(--line);border-radius:15px;box-shadow:0 2px 8px #102a4308}.stat{padding:17px}.label{font-size:.82rem;color:var(--muted)}.number{margin-top:6px;font-weight:800;font-size:1.5rem;letter-spacing:-.04em}.grid{display:grid;grid-template-columns:.9fr 1.35fr;gap:21px;align-items:start}.head{padding:18px 20px 15px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;align-items:center}.head h2{margin:0;font-size:1.05rem}.head span{font-size:.8rem;color:var(--muted)}form{padding:19px 20px}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{margin-bottom:13px}label{display:block;margin-bottom:6px;color:#334e68;font-size:.8rem;font-weight:700}input,select{width:100%;background:#fff;border:1px solid #bcccdc;border-radius:8px;padding:10px;outline:none}input:focus,select:focus{border-color:var(--green);box-shadow:0 0 0 3px #0f766e20}.actions{display:flex;gap:9px;margin-top:19px}.actions .btn{flex:1}.toolbar{display:flex;gap:10px;padding:15px 20px}.toolbar input{flex:1}.table{overflow:auto}table{width:100%;border-collapse:collapse;min-width:730px}th,td{padding:13px 15px;border-top:1px solid var(--line);text-align:left;font-size:.86rem}th{color:var(--muted);font-size:.71rem;text-transform:uppercase;letter-spacing:.06em;background:#fafcff}.ticker{font-weight:800;color:var(--dark)}.row-actions{white-space:nowrap;display:flex;gap:5px}.empty{text-align:center;padding:42px;color:var(--muted)}.empty b{display:block;color:var(--ink);margin-bottom:5px}.toast{position:fixed;right:22px;bottom:22px;color:#fff;background:var(--dark);border-radius:10px;padding:13px 16px;box-shadow:0 12px 25px #102a4330;opacity:0;transform:translateY(10px);pointer-events:none;transition:.2s}.toast.show{opacity:1;transform:none}.toast.error{background:#b91c1c}dialog{border:0;border-radius:15px;width:min(400px,calc(100% - 30px));box-shadow:0 20px 60px #102a4355}dialog::backdrop{background:#102a4366}.dialog-title{margin:0 0 17px;font-size:1.1rem}.login-screen{min-height:100vh;display:grid;place-items:center;padding:24px;background:linear-gradient(135deg,#0f766e,#102a43)}.login-card{width:min(420px,100%);background:#fff;border-radius:18px;padding:30px;box-shadow:0 25px 70px #0004}.login-card h1{font-size:2rem;margin:0 0 8px}.login-card p{color:var(--muted);margin:0 0 20px}.login-card form{padding:0}.login-note{margin-top:15px;font-size:.75rem;color:var(--muted);line-height:1.45}.user-area{display:flex;gap:10px;align-items:center}.logout{color:#fff;background:transparent;border:1px solid #ffffff55}.logout:hover{background:#ffffff18}@media(max-width:850px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr}.hero{align-items:flex-start;flex-direction:column}}@media(max-width:480px){main{padding:26px 15px 48px}.two{grid-template-columns:1fr}.top{padding:16px}.badge{display:none}}
-  </style>
-</head>
-<body>
-  <section class="login-screen" id="loginScreen"><article class="login-card"><div class="brand" style="color:#0f766e">↗ Gestão de Ações</div><h1>Acesse sua carteira</h1><p>Entre para acompanhar suas posições e operações.</p><form id="loginForm"><div class="field"><label for="loginEmail">E-mail</label><input id="loginEmail" type="email" autocomplete="email" required placeholder="voce@exemplo.com"></div><div class="field"><label for="loginPassword">Senha</label><input id="loginPassword" type="password" autocomplete="current-password" required minlength="4" placeholder="••••••••"></div><button class="btn primary" style="width:100%" type="submit">Entrar</button></form><div class="login-note">Esta é uma interface de login local. Para autenticação real, é necessário adicionar usuários e segurança ao backend.</div></article></section>
-  <div id="app" hidden><header class="top"><div class="brand">↗ Gestão de Ações</div><div class="user-area"><div class="badge" id="status">● Conectando à API</div><button class="btn small logout" id="logout" type="button">Sair</button></div></header>
-  <main>
-    <section class="hero"><div><h1>Carteira organizada.</h1><p>Registre suas ações, empresas e categorias em um único lugar.</p></div><button class="btn secondary" id="openCategory" type="button">+ Nova categoria</button></section>
-    <section class="stats"><div class="stat"><div class="label">Ações cadastradas</div><div class="number" id="totalAcoes">0</div></div><div class="stat"><div class="label">Total investido</div><div class="number" id="totalInvestido">R$ 0,00</div></div><div class="stat"><div class="label">Categorias</div><div class="number" id="totalCategorias">0</div></div></section>
-    <section class="grid">
-      <article class="card"><div class="head"><div><h2 id="formTitle">Cadastrar ação</h2><span>Preencha os campos obrigatórios.</span></div></div>
-        <form id="acaoForm"><input id="id" type="hidden">
-          <div class="two"><div class="field"><label for="ticker">Ticker *</label><input id="ticker" required maxlength="20" placeholder="Ex.: PETR4"></div><div class="field"><label for="categoria">Categoria *</label><select id="categoria" required><option value="">Selecione</option></select></div></div>
-          <div class="two"><div class="field"><label for="quantidade">Quantidade</label><input id="quantidade" type="number" min="1" step="1" required placeholder="Ex.: 10"></div><div class="field"><label for="precoMedio">Preço de compra (R$)</label><input id="precoMedio" type="number" min="0.01" step="0.01" required placeholder="Ex.: 35,90"></div></div>
-          <div class="field"><label for="cnpj">CNPJ</label><input id="cnpj" maxlength="18" placeholder="00.000.000/0001-00"></div>
-          <div class="field"><label for="nomeEmpresa">Empresa</label><input id="nomeEmpresa" maxlength="255" placeholder="Consulta automática pelo CNPJ"></div>
-          <div class="two"><div class="field"><label for="cepSede">CEP da sede</label><input id="cepSede" maxlength="9" placeholder="00000-000"></div><div class="field"><label for="enderecoConfirmado">Endereço</label><input id="enderecoConfirmado" maxlength="500" placeholder="Consulta automática pelo CEP"></div></div>
-          <div class="actions"><button class="btn primary" id="save" type="submit">Salvar ação</button><button class="btn secondary" id="cancel" type="button" hidden>Cancelar</button></div>
-        </form>
-      </article>
-      <article class="card"><div class="head"><div><h2>Ações cadastradas</h2><span id="count">0 registros</span></div></div><div class="toolbar"><input id="search" placeholder="Buscar ticker, empresa ou categoria"><button class="btn secondary small" id="refresh" type="button">Atualizar</button></div><div class="table"><table><thead><tr><th>Ticker</th><th>Empresa</th><th>Categoria</th><th>Qtd.</th><th>Preço médio</th><th>Total</th><th></th></tr></thead><tbody id="body"></tbody></table></div><div class="empty" id="empty"><b>Nenhuma ação cadastrada</b>Use o formulário para criar o primeiro registro.</div></article>
-    </section>
-  </main></div>
-  <dialog id="dialog"><form id="categoryForm"><h2 class="dialog-title">Nova categoria</h2><div class="field"><label for="categoryName">Nome da categoria</label><input id="categoryName" required maxlength="100" placeholder="Ex.: Dividendos"></div><div class="actions"><button class="btn primary" type="submit">Salvar</button><button class="btn secondary" id="closeCategory" type="button">Cancelar</button></div></form></dialog>
-  <dialog id="operationDialog"><form id="operationForm"><h2 class="dialog-title" id="operationTitle">Registrar operação</h2><input id="operationId" type="hidden"><div class="field"><label for="operationType">Tipo</label><select id="operationType" required><option value="COMPRA">Compra</option><option value="VENDA">Venda</option></select></div><div class="two"><div class="field"><label for="operationQuantity">Quantidade</label><input id="operationQuantity" type="number" min="1" step="1" required></div><div class="field"><label for="operationPrice">Preço da operação (R$)</label><input id="operationPrice" type="number" min="0.01" step="0.01" required></div></div><div class="actions"><button class="btn primary" type="submit">Confirmar</button><button class="btn secondary" id="closeOperation" type="button">Cancelar</button></div></form></dialog>
-  <div class="toast" id="toast"></div>
-  <script>
-    const $=id=>document.getElementById(id), api={acoes:'/acoes',categorias:'/categorias',cnpj:'/cnpj/',cep:'/cep/'};let acoes=[],categorias=[];const money=new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'});
-    function showApp(){const user=sessionStorage.getItem('gestaoAcoesUser');$('loginScreen').hidden=!!user;$('app').hidden=!user}
-    function say(message,error=false){const e=$('toast');e.textContent=message;e.className='toast show'+(error?' error':'');clearTimeout(window.timer);window.timer=setTimeout(()=>e.className='toast',3600)}
-    async function req(url,options={}){const r=await fetch(url,{headers:{'Content-Type':'application/json'},...options});if(!r.ok)throw Error(r.status);return r.status===204?null:r.json()}
-    function stats(){$('totalAcoes').textContent=acoes.length;$('totalCategorias').textContent=categorias.length;$('totalInvestido').textContent=money.format(acoes.reduce((s,a)=>s+Number(a.valorTotal||0),0));$('count').textContent=`${acoes.length} ${acoes.length===1?'registro':'registros'}`}
-    function categories(){const old=$('categoria').value;$('categoria').innerHTML='<option value="">Selecione</option>';categorias.forEach(c=>{const o=document.createElement('option');o.value=c.nome;o.textContent=c.nome;$('categoria').append(o)});$('categoria').value=old}
-    const value=v=>v==null||v===''?'—':String(v);
-    function render(){const q=$('search').value.toLowerCase();const list=acoes.filter(a=>[a.ticker,a.nomeEmpresa,a.categoria].some(v=>String(v||'').toLowerCase().includes(q)));$('body').innerHTML=list.map(a=>`<tr><td class="ticker">${value(a.ticker)}</td><td>${value(a.nomeEmpresa)}</td><td>${value(a.categoria)}</td><td>${value(a.quantidade)}</td><td>${money.format(Number(a.precoMedio||0))}</td><td>${money.format(Number(a.valorTotal||0))}</td><td class="row-actions"><button class="btn primary small" data-operate="${a.id}">Operar</button><button class="btn secondary small" data-edit="${a.id}">Editar</button><button class="btn danger small" data-delete="${a.id}">Excluir</button></td></tr>`).join('');$('empty').hidden=list.length>0}
-    async function load(){try{[acoes,categorias]=await Promise.all([req(api.acoes),req(api.categorias)]);categories();stats();render();$('status').textContent='● API conectada'}catch(e){$('status').textContent='● API indisponível';say('Não foi possível carregar os dados.',true)}}
-    function reset(){$('acaoForm').reset();$('id').value='';$('formTitle').textContent='Cadastrar ação';$('save').textContent='Salvar ação';$('cancel').hidden=true}
-    function edit(id){const a=acoes.find(x=>x.id===Number(id));if(!a)return;$('id').value=a.id;['ticker','categoria','quantidade','precoMedio','cnpj','nomeEmpresa','cepSede','enderecoConfirmado'].forEach(k=>$(k).value=a[k]??'');$('formTitle').textContent=`Editando ${a.ticker}`;$('save').textContent='Atualizar ação';$('cancel').hidden=false;window.scrollTo({top:0,behavior:'smooth'})}
-    function openOperation(id){const a=acoes.find(x=>x.id===Number(id));if(!a)return;$('operationId').value=id;$('operationTitle').textContent=`Operação: ${a.ticker}`;$('operationQuantity').value='';$('operationPrice').value=a.precoMedio||'';$('operationDialog').showModal()}
-    $('acaoForm').onsubmit=async e=>{e.preventDefault();const id=$('id').value,data={ticker:$('ticker').value.trim().toUpperCase(),categoria:$('categoria').value,quantidade:Number($('quantidade').value),precoMedio:Number($('precoMedio').value),cnpj:$('cnpj').value.replace(/\D/g,''),nomeEmpresa:$('nomeEmpresa').value.trim(),cepSede:$('cepSede').value.replace(/\D/g,''),enderecoConfirmado:$('enderecoConfirmado').value.trim()};try{await req(id?`${api.acoes}/${id}`:api.acoes,{method:id?'PUT':'POST',body:JSON.stringify(data)});say(id?'Ação atualizada.':'Compra cadastrada e somada à posição quando o ticker já existia.');reset();load()}catch(e){say('Não foi possível salvar a ação.',true)}};
-    $('body').onclick=async e=>{const id=e.target.dataset.operate||e.target.dataset.edit||e.target.dataset.delete;if(!id)return;if(e.target.dataset.operate)return openOperation(id);if(e.target.dataset.edit)return edit(id);if(confirm('Excluir esta ação?'))try{await req(`${api.acoes}/${id}`,{method:'DELETE'});say('Ação excluída.');load()}catch(x){say('Não foi possível excluir.',true)}};
-    $('openCategory').onclick=()=>$('dialog').showModal();$('closeCategory').onclick=()=>$('dialog').close();$('categoryForm').onsubmit=async e=>{e.preventDefault();try{const nome=$('categoryName').value.trim();await req(api.categorias,{method:'POST',body:JSON.stringify({nome})});$('dialog').close();$('categoryForm').reset();await load();$('categoria').value=nome;say('Categoria criada.')}catch(x){say('Não foi possível criar a categoria.',true)}};
-    $('operationForm').onsubmit=async e=>{e.preventDefault();const id=$('operationId').value,data={tipo:$('operationType').value,quantidade:Number($('operationQuantity').value),preco:Number($('operationPrice').value)};try{await req(`${api.acoes}/${id}/operacoes`,{method:'POST',body:JSON.stringify(data)});$('operationDialog').close();$('operationForm').reset();say(`${data.tipo==='COMPRA'?'Compra':'Venda'} registrada. Preço médio atualizado.`);load()}catch(e){say('Não foi possível registrar a operação.',true)}};
-    $('closeOperation').onclick=()=>$('operationDialog').close();$('search').oninput=render;$('refresh').onclick=load;$('cancel').onclick=reset;
-    $('cnpj').onblur=async()=>{const n=$('cnpj').value.replace(/\D/g,'');if(n.length!==14)return;try{const d=await req(api.cnpj+n);$('nomeEmpresa').value=d.razao_social||d.nome_fantasia||'';say('Empresa preenchida pelo CNPJ.')}catch(e){say('CNPJ não encontrado.',true)}};
-    $('cepSede').onblur=async()=>{const n=$('cepSede').value.replace(/\D/g,'');if(n.length!==8)return;try{const d=await req(api.cep+n);$('enderecoConfirmado').value=[d.logradouro,d.bairro,d.localidade,d.uf].filter(Boolean).join(', ')}catch(e){say('CEP não encontrado.',true)}};
-    $('loginForm').onsubmit=e=>{e.preventDefault();sessionStorage.setItem('gestaoAcoesUser',$('loginEmail').value.trim());showApp();load()};$('logout').onclick=()=>{sessionStorage.removeItem('gestaoAcoesUser');showApp()};showApp();if(sessionStorage.getItem('gestaoAcoesUser'))load();
-  </script>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta http-equiv="Cache-Control" content="no-store" />
+    <title>Entrar | Aurora Investimentos</title>
+    <style>
+      :root {
+        --teal: #0f8a82;
+        --ink: #102a43;
+        --muted: #627d98;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: Inter, system-ui, sans-serif;
+        background: #081a2b;
+      }
+      .page {
+        min-height: 100vh;
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+      }
+      .story {
+        padding: clamp(42px, 7vw, 92px);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        background:
+          radial-gradient(circle at 12% 10%, #12a99870, transparent 30%),
+          linear-gradient(135deg, #082a42, #0f766e);
+        color: #f8fbff;
+      }
+      .logo,
+      .brand {
+        font-weight: 850;
+        font-size: 1.2rem;
+      }
+      .kicker {
+        color: #8ee4dc;
+        font-weight: 800;
+        font-size: 0.75rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+      .story h1 {
+        max-width: 610px;
+        margin: 16px 0;
+        font-size: clamp(2.5rem, 5vw, 4.6rem);
+        line-height: 0.96;
+        letter-spacing: -0.07em;
+      }
+      .story p {
+        max-width: 480px;
+        color: #d7eef4;
+        line-height: 1.65;
+      }
+      .facts {
+        display: flex;
+        gap: 12px;
+      }
+      .facts div {
+        padding: 14px;
+        border: 1px solid #ffffff29;
+        border-radius: 12px;
+        background: #ffffff0d;
+        min-width: 110px;
+      }
+      .facts b {
+        display: block;
+      }
+      .facts span {
+        font-size: 0.74rem;
+        color: #c9ecf3;
+      }
+      .panel {
+        display: grid;
+        place-items: center;
+        padding: 30px;
+        background: #f8fbff;
+        color: var(--ink);
+      }
+      .card {
+        width: min(360px, 100%);
+      }
+      .brand {
+        color: var(--teal);
+        margin-bottom: 48px;
+      }
+      .card h2 {
+        font-size: 1.8rem;
+        letter-spacing: -0.05em;
+        margin: 0 0 8px;
+      }
+      .card > p {
+        margin: 0 0 26px;
+        color: var(--muted);
+        line-height: 1.55;
+      }
+      .field {
+        margin: 16px 0;
+      }
+      label {
+        display: block;
+        margin-bottom: 7px;
+        font-size: 0.8rem;
+        font-weight: 800;
+      }
+      input {
+        width: 100%;
+        padding: 13px;
+        border: 1px solid #bfd0dc;
+        border-radius: 10px;
+        font: inherit;
+        outline: none;
+      }
+      input:focus {
+        border-color: var(--teal);
+        box-shadow: 0 0 0 3px #0f8a8222;
+      }
+      .submit {
+        width: 100%;
+        border: 0;
+        border-radius: 10px;
+        padding: 14px;
+        background: linear-gradient(120deg, #0f766e, #0e9a91);
+        color: white;
+        font: inherit;
+        font-weight: 800;
+        cursor: pointer;
+      }
+      .submit:disabled {
+        opacity: 0.65;
+      }
+      .error {
+        min-height: 20px;
+        margin: 7px 0;
+        color: #b91c1c;
+        font-size: 0.82rem;
+      }
+      .note {
+        margin-top: 18px;
+        color: var(--muted);
+        font-size: 0.76rem;
+        line-height: 1.45;
+      }
+      @media (max-width: 760px) {
+        .page {
+          grid-template-columns: 1fr;
+        }
+        .story {
+          min-height: 280px;
+          padding: 34px;
+        }
+        .story h1 {
+          font-size: 2.45rem;
+        }
+        .facts {
+          display: none;
+        }
+        .panel {
+          padding: 38px 27px;
+        }
+        .brand {
+          margin-bottom: 28px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <section class="story">
+        <div>
+          <div class="logo">
+            ↗ Aurora
+            <span style="font-weight: 500; color: #bcecf0">Investimentos</span>
+          </div>
+          <div style="margin-top: clamp(48px, 12vh, 140px)">
+            <div class="kicker">Gestão de patrimônio</div>
+            <h1>Decisões claras. Carteira sob controle.</h1>
+            <p>
+              Organize posições e acompanhe cada investimento em um painel
+              seguro.
+            </p>
+          </div>
+        </div>
+        <div class="facts">
+          <div><b>360°</b><span>Visão da carteira</span></div>
+          <div><b>1 lugar</b><span>Dados organizados</span></div>
+          <div><b>100%</b><span>Acesso protegido</span></div>
+        </div>
+      </section>
+      <section class="panel">
+        <article class="card">
+          <div class="brand">↗ Aurora</div>
+          <h2>Boas-vindas</h2>
+          <p>
+            Use suas credenciais para entrar no seu painel de investimentos.
+          </p>
+          <form id="loginForm">
+            <div class="field">
+              <label for="username">Usuário</label
+              ><input
+                id="username"
+                autocomplete="username"
+                required
+                maxlength="100"
+                placeholder="seu.usuario"
+              />
+            </div>
+            <div class="field">
+              <label for="password">Senha</label
+              ><input
+                id="password"
+                type="password"
+                autocomplete="current-password"
+                required
+                placeholder="Sua senha"
+              />
+            </div>
+            <div class="error" id="error" role="alert"></div>
+            <button class="submit" id="submit" type="submit">
+              Entrar no painel →
+            </button>
+          </form>
+          <p class="note">
+            ◈ Sua sessão é protegida por token e expira automaticamente.
+          </p>
+        </article>
+      </section>
+    </main>
+    <script>
+      if (sessionStorage.getItem("gestaoAcoesToken"))
+        window.location.replace("/dashboard.html");
+      document
+        .getElementById("loginForm")
+        .addEventListener("submit", async (event) => {
+          event.preventDefault();
+          const error = document.getElementById("error"),
+            button = document.getElementById("submit");
+          error.textContent = "";
+          button.disabled = true;
+          button.textContent = "Validando acesso…";
+          try {
+            const response = await fetch("/api/auth/login", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                username: document.getElementById("username").value.trim(),
+                password: document.getElementById("password").value,
+              }),
+            });
+            if (!response.ok) throw new Error("Usuário ou senha inválidos.");
+            const session = await response.json();
+            sessionStorage.setItem("gestaoAcoesToken", session.token);
+            const me = await fetch("/api/auth/me", {
+              headers: { Authorization: `Bearer ${session.token}` },
+            });
+            if (!me.ok) throw new Error("Não foi possível iniciar a sessão.");
+            const profile = await me.json();
+            sessionStorage.setItem(
+              "gestaoAcoesRole",
+              (profile.authorities || [])
+                .map((item) => item.authority || item)
+                .includes("ROLE_ADMIN")
+                ? "ADMIN"
+                : "USER",
+            );
+            window.location.replace("/dashboard.html");
+          } catch (problem) {
+            sessionStorage.clear();
+            error.textContent =
+              problem.message || "Não foi possível entrar agora.";
+          } finally {
+            button.disabled = false;
+            button.textContent = "Entrar no painel →";
+          }
+        });
+    </script>
+  </body>
 </html>

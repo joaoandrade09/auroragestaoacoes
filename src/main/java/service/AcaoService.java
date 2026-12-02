@@ -2,6 +2,8 @@ package com.atividade.gestaoacoes.service;
 
 import com.atividade.gestaoacoes.model.Acao;
 import com.atividade.gestaoacoes.repository.AcaoRepository;
+import com.atividade.gestaoacoes.repository.VendaRepository;
+import com.atividade.gestaoacoes.model.Venda;
 import com.atividade.gestaoacoes.strategy.CotacaoStrategy;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -18,6 +20,9 @@ public class AcaoService {
 
     @Autowired
     private CotacaoStrategy cotacaoStrategy;
+
+    @Autowired
+    private VendaRepository vendaRepository;
 
     public Acao salvar(Acao acao) {
         validarCadastro(acao);
@@ -39,7 +44,7 @@ public class AcaoService {
         validarCadastro(novaCompra);
         novaCompra.setTicker(novaCompra.getTicker().trim().toUpperCase());
 
-        List<Acao> posicoesExistentes = acaoRepository.findByTicker(novaCompra.getTicker());
+        List<Acao> posicoesExistentes = acaoRepository.findByTickerAndCategoria(novaCompra.getTicker(), novaCompra.getCategoria());
         if (posicoesExistentes.isEmpty()) {
             return salvar(novaCompra);
         }
@@ -83,11 +88,13 @@ public class AcaoService {
                 throw new IllegalArgumentException("A quantidade vendida não pode ser maior que a posição atual.");
             }
             int novaQuantidade = quantidadeAtual - quantidade;
+            double valorVenda = calcularValorTotal(quantidade, preco);
             acao.setQuantidade(novaQuantidade);
             acao.setValorTotal(calcularValorTotal(novaQuantidade, precoMedioAtual.doubleValue()));
             if (novaQuantidade == 0) {
                 acao.setPrecoMedio(0d);
             }
+            vendaRepository.save(new Venda(acao.getTicker(), quantidade, preco, valorVenda));
         } else {
             throw new IllegalArgumentException("Tipo de operação inválido. Use COMPRA ou VENDA.");
         }

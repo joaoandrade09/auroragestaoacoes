@@ -9,4 +9,10 @@
              relativeToChangelogFile="true"/>
     <include file="changes/002-adicionar-preco-medio.xml"
              relativeToChangelogFile="true"/>
+    <include file="changes/003-criar-usuario.xml"
+             relativeToChangelogFile="true"/>
+    <include file="changes/004-categorias-iniciais.xml"
+             relativeToChangelogFile="true"/>
+    <include file="changes/005-criar-vendas.xml"
+             relativeToChangelogFile="true"/>
 </databaseChangeLog>

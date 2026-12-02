@@ -1,0 +1,1 @@
+package com.atividade.gestaoacoes.dto; import com.atividade.gestaoacoes.model.Papel; import jakarta.validation.constraints.*; public record UsuarioUpdateRequest(@NotBlank @Size(max=100) String username,@NotNull Papel papel,@NotNull Boolean ativo){}

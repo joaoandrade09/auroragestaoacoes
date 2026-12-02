@@ -12,4 +12,8 @@ public interface AcaoRepository extends JpaRepository<Acao, Long> {
     // O Spring Boot lê esse nome e automaticamente cria o SQL de busca para você!
     List<Acao> findByTicker(String ticker);
 
+    List<Acao> findByTickerAndCategoria(String ticker, String categoria);
+
+    boolean existsByCategoria(String categoria);
+
 }

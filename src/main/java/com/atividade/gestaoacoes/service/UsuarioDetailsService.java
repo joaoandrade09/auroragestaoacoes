@@ -1,0 +1,3 @@
+package com.atividade.gestaoacoes.service;
+import com.atividade.gestaoacoes.repository.UsuarioRepository; import org.springframework.security.core.userdetails.*; import org.springframework.stereotype.Service;
+@Service public class UsuarioDetailsService implements UserDetailsService { private final UsuarioRepository repository; public UsuarioDetailsService(UsuarioRepository repository){this.repository=repository;} public UserDetails loadUserByUsername(String username){var u=repository.findByUsername(username).orElseThrow(()->new UsernameNotFoundException("Usuario nao encontrado"));return User.withUsername(u.getUsername()).password(u.getSenha()).roles(u.getPapel().name()).disabled(!u.getAtivo()).build();}}

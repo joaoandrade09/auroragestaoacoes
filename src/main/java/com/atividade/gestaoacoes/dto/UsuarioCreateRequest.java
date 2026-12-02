@@ -1,0 +1,1 @@
+package com.atividade.gestaoacoes.dto; import com.atividade.gestaoacoes.model.Papel; import jakarta.validation.constraints.*; public record UsuarioCreateRequest(@NotBlank @Size(max=100) String username,@NotBlank @Size(min=8,max=72) String password,@NotNull Papel papel){}
